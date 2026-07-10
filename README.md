@@ -1,106 +1,301 @@
-# End to End Airbnb-Price-Prediction 
+# 🏠 Airbnb Price Predictor AI
 
-## Introduction
-In today's fast-paced world, the way we travel and seek accommodations has undergone a remarkable transformation, thanks to platforms like Airbnb. This dynamic marketplace has empowered property owners and travellers, offering a diverse range of lodging options. However, one enduring challenge is setting the right price for a listing. Hosts aspire to optimize their earnings while ensuring competitive pricing, while guests seek value for their money. Balancing these interests can be intricate, and that's where the motivation for Airbnb price prediction comes in.
+<p align="center">
 
-## Motivation 
-To harness the power of data science and machine learning to provide more accurate and data-driven pricing strategies for Airbnb hosts and guests. By developing predictive models that factor in myriad variables such as location, property type, and market dynamics, the objective is to help hosts maximize their income and guests find fair deals. In this exploration of Airbnb price prediction, we will delve into methodologies, data sources, and emerging trends, shedding light on how technology is enhancing the overall Airbnb experience for both hosts and travellers.
+<img src="https://img.shields.io/badge/Machine%20Learning-CatBoost-orange">
+<img src="https://img.shields.io/badge/Framework-Flask-blue">
+<img src="https://img.shields.io/badge/Deployment-Render-success">
+<img src="https://img.shields.io/badge/Python-3.10+-yellow">
 
-
-# Installation Guide
-
-This guide provides step-by-step instructions on how to install and set up the Airbnb Price Prediction project. You can choose to install it either directly from GitHub or using a Docker container from DockerHub.
-
-## Prerequisites
-
-Before you begin, make sure you have the following prerequisites installed on your system:
-
- - Numpy
- - Pandas
- - Seaborn
- - Matplotlib
- - Scikit-learn
- - xgboost
- - Flask
- - Pillow
- - Catboost
- - DVC
-
-## Installation Steps
-
-### Option 1: Installation from GitHub
-
-Follow these steps to install and set up the project directly from the GitHub repository:
-
-1. **Clone the Repository**
-   - Open your terminal or command prompt.
-   - Navigate to the directory where you want to install the project.
-   - Run the following command to clone the GitHub repository:
-     ```
-     git clone https://github.com/KalyanMurapaka45/Airbnb-Price-Prediction.git
-     ```
-
-2. **Create a Virtual Environment** (Optional but recommended)
-   - It's a good practice to create a virtual environment to manage project dependencies. Run the following command:
-     ```
-     conda create -p <Environment_Name> python==<python version> -y
-     ```
-
-3. **Activate the Virtual Environment** (Optional)
-   - Activate the virtual environment based on your operating system:
-       ```
-       conda activate <Environment_Name>/
-       ```
-
-4. **Install Dependencies**
-   - Navigate to the project directory:
-     ```
-     cd [project_directory]
-     ```
-   - Run the following command to install project dependencies:
-     ```
-     pip install -r requirements.txt
-     ```
-
-5. **Run the Project**
-   - Start the project by running the appropriate command.
-     ```
-     python app.py
-     ```
-
-6. **Access the Project**
-   - Open a web browser or the appropriate client to access the project.
-  
-<br><br>
-### Option 2: Installation from DockerHub
-
-If you prefer to use Docker, you can install and run the project using a Docker container from DockerHub:
-
-1. **Pull the Docker Image**
-   - Open your terminal or command prompt.
-   - Run the following command to pull the Docker image from DockerHub:
-     ```
-     docker pull kalyan45/airbnb-app
-     ```
-
-2. **Run the Docker Container**
-   - Start the Docker container by running the following command, mapping any necessary ports:
-     ```
-     docker run -p 5000:5000 kalyan45/airbnb-app
-     ```
-
-3. **Access the Project**
-   - Open a web browser or the appropriate client to access the project.
-
-## Troubleshooting
-
-- If you encounter any issues during the installation process, Contact me at ```kalyanmurapaka274@gmail.com```
+</p>
 
 
-# Contributing
+## 🚀 Live Demo
 
-We welcome contributions from the community! If you have any ideas or suggestions for improving the project, please feel free to create an issue or submit a pull request.
+<h3 align="center">
 
-# Acknowledgements
+<a href="https://airbnb-price-predictor-ai.onrender.com">
+🌐 Visit Airbnb Price Predictor AI
+</a>
 
-This project was inspired by the Kaggle dataset on AirBNB Price Prediction and the corresponding competition. We also acknowledge the open-source Python libraries used in this project and their contributors.
+</h3>
+
+
+---
+
+# 📌 Project Overview
+
+Airbnb Price Predictor AI is an end-to-end Machine Learning application that predicts the expected nightly price of an Airbnb listing based on property characteristics.
+
+The project uses a trained **CatBoost Regression model** with automated preprocessing and a Flask web interface.
+
+Users can enter property details such as:
+
+- Property type
+- Room type
+- Location
+- Number of bedrooms
+- Amenities
+- Reviews
+- Host information
+
+and receive an estimated Airbnb listing price instantly.
+
+---
+
+# ✨ Features
+
+
+## 🤖 Machine Learning
+
+✅ CatBoost Regression Model  
+✅ Automated preprocessing pipeline  
+✅ Feature transformation  
+✅ Model serialization  
+✅ Real-time prediction API  
+
+
+## 📊 Exploratory Data Analysis
+
+Interactive EDA dashboard including:
+
+- Price distribution analysis
+- City-wise price comparison
+- Room type analysis
+- Property type distribution
+- Correlation analysis
+- Rating vs price relationship
+
+
+## 🌐 Web Application
+
+Built using Flask:
+
+- Modern responsive UI
+- Prediction form
+- Result visualization
+- EDA dashboard
+- Project documentation page
+
+
+---
+
+# 🏗️ Project Architecture
+
+Airbnb-Price-Predictor-Ai
+
+│
+├── app.py
+│
+├── Artifacts
+│ ├── Model.pkl
+│ └── Preprocessor.pkl
+│
+├── src
+│ └── Airbnb
+│ ├── components
+│ │ ├── Data_ingestion.py
+│ │ ├── Data_transformation.py
+│ │ ├── Model_trainer.py
+│ │ └── EDA.py
+│ │
+│ └── pipelines
+│ ├── Training_pipeline.py
+│ └── Prediction_Pipeline.py
+│
+├── templates
+│ ├── home.html
+│ ├── predict.html
+│ ├── eda.html
+│ └── details.html
+│
+├── static
+│ ├── style.css
+│ └── images
+│
+├── requirements.txt
+│
+└── Procfile
+
+
+
+---
+
+# 🧠 Machine Learning Pipeline
+
+
+
+Raw Dataset
+
+  ↓
+
+Data Cleaning
+
+  ↓
+
+Feature Engineering
+
+  ↓
+
+Data Transformation
+
+  ↓
+
+CatBoost Regression
+
+  ↓
+
+Model Evaluation
+
+  ↓
+
+Flask Deployment
+
+  ↓
+
+Real Time Prediction
+
+
+---
+
+# 📈 Model Performance
+
+
+| Model | Performance |
+|------|-------------|
+| CatBoost Regressor | R² Score: 0.71 |
+
+
+CatBoost was selected because it performs exceptionally well on:
+
+- Mixed numerical and categorical data
+- Large tabular datasets
+- Non-linear relationships
+
+
+---
+
+# 🛠️ Tech Stack
+
+
+## Programming
+
+- Python
+
+
+## Machine Learning
+
+- NumPy
+- Pandas
+- Scikit-learn
+- CatBoost
+- XGBoost
+
+
+## Visualization
+
+- Matplotlib
+- Seaborn
+
+
+## Backend
+
+- Flask
+
+
+## Deployment
+
+- Render
+
+
+---
+
+# ⚙️ Installation
+
+
+Clone repository:
+
+
+```bash
+git clone https://github.com/narsinhakolekar/Airbnb-Price-Predictor-Ai.git
+
+Move into project:
+
+cd Airbnb-Price-Predictor-Ai
+
+Create environment:
+
+conda create -n airbnb python=3.10
+
+Activate:
+
+conda activate airbnb
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Run application:
+
+python app.py
+
+Open:
+
+http://127.0.0.1:5000
+# 📸 Application Preview
+
+
+## 🏠 Home Page
+
+![Home Page](screenshots/home.png)
+
+
+---
+
+## 🔮 Prediction Page
+
+![Prediction Page](screenshots/predict.png)
+
+
+---
+
+## 💰 Prediction Result
+
+![Prediction Result](screenshots/result.png)
+
+
+---
+
+## 📊 EDA Dashboard
+
+![EDA Dashboard](screenshots/eda.png)
+
+
+---
+
+## 📄 Project Details
+
+![Project Details](screenshots/details.png)
+
+
+🔮 Future Improvements
+Add deep learning based price prediction
+Add interactive maps
+Add SHAP model explainability
+Add user authentication
+Add cloud database integration
+Improve model accuracy
+
+
+👨‍💻 Author
+Narsinha Kolekar
+
+B.Tech Computer Science Engineering
+
+GitHub:
+
+https://github.com/narsinhakolekar
+
+LinkedIn:
+
+(Add your LinkedIn)
