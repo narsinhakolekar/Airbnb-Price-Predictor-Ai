@@ -20,3 +20,13 @@ dvc
 xgboost
 seaborn
 gunicorn
+numpy
+pandas
+scikit-learn==1.7.2
+flask
+pillow
+catboost
+dvc
+xgboost
+seaborn
+gunicorn
