@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Predict Airbnb Price</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="{{ url_for('index') }}" class="logo">
+
+            <span class="logo-icon">
+                🏠
+            </span>
+
+            Airbnb Price Predictor
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="{{ url_for('index') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('eda') }}">
+                EDA
+            </a>
+
+            <a href="{{ url_for('details') }}">
+                Project Details
+            </a>
+
+
+            <a href="{{ url_for('predict') }}" class="nav-btn">
+                Predict Price
+            </a>
+
+        </nav>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+
+<section class="predict-page-wrapper">
+
+
+<div class="page-hero">
+
+<h1>
+    Airbnb Price Prediction
+</h1>
+
+<p>
+    Enter property details and our trained CatBoost regression model
+    will estimate the expected Airbnb listing price.
+</p>
+
+</div>
+
+
+
+
+
+<div class="predict-layout">
+
+
+
+<!-- ================= FORM ================= -->
+
+
+<div class="predict-card">
+
+
+<h2>
+Listing Information
+</h2>
+
+
+<p class="subtext">
+Provide details about the Airbnb property.
+</p>
+
+
+
+<form action="{{ url_for('predict') }}" method="POST">
+
+
+
+<div class="form-grid">
+
+
+
+<!-- Property Type -->
+
+<div class="form-group">
+
+<label>
+Property Type
+</label>
+
+<select name="property_type">
+
+<option value="Apartment">Apartment</option>
+<option value="House">House</option>
+<option value="Condominium">Condominium</option>
+<option value="Townhouse">Townhouse</option>
+<option value="Loft">Loft</option>
+<option value="Guesthouse">Guesthouse</option>
+<option value="Villa">Villa</option>
+<option value="Bed & Breakfast">Bed & Breakfast</option>
+
+</select>
+
+</div>
+
+
+
+
+
+<!-- Room Type -->
+
+<div class="form-group">
+
+<label>
+Room Type
+</label>
+
+<select name="room_type">
+
+<option value="Entire home/apt">
+Entire home/apt
+</option>
+
+<option value="Private room">
+Private room
+</option>
+
+<option value="Shared room">
+Shared room
+</option>
+
+</select>
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Bedrooms
+</label>
+
+<input 
+type="number"
+name="bedrooms"
+value="1"
+min="0">
+
+</div>
+
+
+
+
+<div class="form-group">
+
+<label>
+Beds
+</label>
+
+<input 
+type="number"
+name="beds"
+value="1"
+min="0">
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Number of Amenities
+</label>
+
+<input 
+type="number"
+name="amenities"
+value="10"
+min="0">
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Accommodates
+</label>
+
+<input 
+type="number"
+name="accommodates"
+value="2"
+min="1">
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Bathrooms
+</label>
+
+<input 
+type="number"
+step="0.5"
+name="bathrooms"
+value="1">
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Bed Type
+</label>
+
+<select name="bed_type">
+
+<option value="Real Bed">
+Real Bed
+</option>
+
+<option value="Futon">
+Futon
+</option>
+
+<option value="Pull-out Sofa">
+Pull-out Sofa
+</option>
+
+<option value="Airbed">
+Airbed
+</option>
+
+<option value="Couch">
+Couch
+</option>
+
+
+</select>
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Cancellation Policy
+</label>
+
+<select name="cancellation_policy">
+
+
+<option value="flexible">
+Flexible
+</option>
+
+<option value="moderate">
+Moderate
+</option>
+
+<option value="strict">
+Strict
+</option>
+
+<option value="super_strict_30">
+Super Strict 30
+</option>
+
+<option value="super_strict_60">
+Super Strict 60
+</option>
+
+
+</select>
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Cleaning Fee
+</label>
+
+
+<select name="cleaning_fee">
+
+
+<option value="True">
+Yes
+</option>
+
+<option value="False">
+No
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+City
+</label>
+
+
+<select name="city">
+
+<option value="NYC">
+NYC
+</option>
+
+<option value="SF">
+SF
+</option>
+
+<option value="DC">
+DC
+</option>
+
+<option value="LA">
+LA
+</option>
+
+<option value="Chicago">
+Chicago
+</option>
+
+<option value="Boston">
+Boston
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Host Profile Picture
+</label>
+
+
+<select name="host_has_profile_pic">
+
+<option value="t">
+Yes
+</option>
+
+<option value="f">
+No
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Host Identity Verified
+</label>
+
+
+<select name="host_identity_verified">
+
+
+<option value="t">
+Yes
+</option>
+
+<option value="f">
+No
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Host Response Rate (%)
+</label>
+
+<input 
+type="number"
+name="host_response_rate"
+value="90"
+min="0"
+max="100">
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Instant Booking
+</label>
+
+
+<select name="instant_bookable">
+
+
+<option value="t">
+Yes
+</option>
+
+
+<option value="f">
+No
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Latitude
+</label>
+
+<input 
+type="number"
+step="0.000001"
+name="latitude"
+value="42.3601">
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Longitude
+</label>
+
+<input 
+type="number"
+step="0.000001"
+name="longitude"
+value="-71.0589">
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Number of Reviews
+</label>
+
+<input 
+type="number"
+name="number_of_reviews"
+value="25">
+
+
+</div>
+
+
+
+
+
+<div class="form-group">
+
+<label>
+Review Rating
+</label>
+
+<input 
+type="number"
+name="review_scores_rating"
+value="95"
+min="0"
+max="100">
+
+
+</div>
+
+
+
+</div>
+
+
+
+<div class="form-actions">
+
+
+<button class="predict-submit-btn"
+type="submit">
+
+🚀 Predict Price
+
+</button>
+
+
+<a href="{{ url_for('index') }}" 
+class="predict-reset-btn">
+
+Back Home
+
+</a>
+
+
+</div>
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+
+<!-- ================= SIDE PANEL ================= -->
+
+
+<div class="side-panel">
+
+
+<div class="side-info-card">
+
+
+<h3>
+🤖 Model Information
+</h3>
+
+
+<ul>
+
+<li>
+Algorithm: CatBoost Regressor
+</li>
+
+<li>
+R² Score: 0.71
+</li>
+
+<li>
+19 input features
+</li>
+
+<li>
+Automated preprocessing pipeline
+</li>
+
+</ul>
+
+
+</div>
+
+
+
+
+
+<div class="side-info-card">
+
+
+<h3>
+📊 Prediction Result
+</h3>
+
+
+{% if result %}
+
+
+<div class="prediction-value">
+
+${{ result }}
+
+</div>
+
+
+<p class="result-note">
+
+Estimated Airbnb listing price
+
+</p>
+
+
+{% else %}
+
+
+<p>
+Your prediction will appear here after submitting the form.
+</p>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+</body>
+
+</html>

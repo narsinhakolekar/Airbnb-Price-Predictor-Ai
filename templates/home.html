@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Airbnb AI Price Prediction</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='style.css') }}">
+
+</head>
+
+
+<!-- <body>
+
+
+<nav class="navbar">
+
+<div class="nav-container">
+
+
+<div class="logo">
+
+<div class="logo-icon">
+🏠
+</div>
+
+Airbnb AI
+
+</div>
+
+
+<div class="nav-links">
+
+<a href="/">Home</a>
+
+<a href="/predict" class="nav-btn">
+Predict Price
+</a>
+
+
+</div>
+
+
+</div>
+
+</nav> -->
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+<div class="nav-container">
+
+
+<a href="{{ url_for('index') }}" class="logo">
+
+<span class="logo-icon">
+🏠
+</span>
+
+Airbnb Price Predictor
+
+</a>
+
+
+
+<nav class="nav-links">
+
+
+<a href="{{ url_for('index') }}">
+Home
+</a>
+
+
+<a href="{{ url_for('eda') }}">
+EDA
+</a>
+
+
+<a href="{{ url_for('details') }}">
+Project Details
+</a>
+
+
+
+<a href="{{ url_for('predict') }}" class="nav-btn">
+Predict Price
+</a>
+
+
+</nav>
+
+
+</div>
+
+</header>
+
+
+
+<section class="hero">
+
+
+<div class="hero-overlay"></div>
+
+
+<div class="hero-content">
+
+
+<div class="hero-badge">
+
+🤖 Machine Learning Powered
+
+</div>
+
+
+
+<h1>
+
+Predict Airbnb Prices
+<br>
+With Artificial Intelligence
+
+</h1>
+
+
+
+<p>
+
+An end-to-end machine learning application that predicts
+Airbnb rental prices using advanced feature engineering
+and CatBoost Regression.
+
+</p>
+
+
+
+<div class="hero-buttons">
+
+
+<a href="/predict"
+class="primary-btn">
+
+Predict Now
+
+</a>
+
+
+
+<a href="#about"
+class="secondary-btn">
+
+Explore Project
+
+</a>
+
+
+</div>
+
+
+
+
+<div class="hero-stats">
+
+
+<div class="stat-card">
+
+<h3>
+100K+
+</h3>
+
+<p>
+Airbnb Listings
+</p>
+
+</div>
+
+
+
+
+<div class="stat-card">
+
+<h3>
+19
+</h3>
+
+<p>
+Important Features
+</p>
+
+</div>
+
+
+
+
+<div class="stat-card">
+
+<h3>
+0.71
+</h3>
+
+<p>
+R2 Score
+</p>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<section class="section"
+id="about">
+
+
+<div class="section-heading">
+
+
+<span class="section-tag">
+About Project
+</span>
+
+
+<h2>
+End-to-End ML Pipeline
+</h2>
+
+
+<p>
+
+Complete machine learning workflow from raw data
+processing to real-time prediction.
+
+</p>
+
+
+</div>
+
+
+
+
+<div class="feature-grid">
+
+
+
+<div class="feature-card">
+
+<div class="feature-icon">
+📊
+</div>
+
+<h3>
+Data Analysis
+</h3>
+
+<p>
+
+Exploratory data analysis,
+feature understanding and
+visual insights.
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="feature-card">
+
+<div class="feature-icon">
+⚙️
+</div>
+
+
+<h3>
+Feature Engineering
+</h3>
+
+
+<p>
+
+Data cleaning, missing value handling
+and categorical encoding.
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="feature-card">
+
+<div class="feature-icon">
+🧠
+</div>
+
+
+<h3>
+Machine Learning Model
+</h3>
+
+
+<p>
+
+CatBoost Regression model
+trained for accurate price prediction.
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<section class="section alt-section">
+
+
+<div class="section-heading">
+
+
+<span class="section-tag">
+Workflow
+</span>
+
+
+<h2>
+Machine Learning Architecture
+</h2>
+
+
+</div>
+
+
+
+
+<div class="timeline">
+
+
+<div class="timeline-item">
+
+
+<div class="timeline-number">
+1
+</div>
+
+
+<div class="timeline-content">
+
+<h3>
+Data Collection
+</h3>
+
+<p>
+
+Airbnb dataset containing property,
+location and host information.
+
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="timeline-item">
+
+
+<div class="timeline-number">
+2
+</div>
+
+
+<div class="timeline-content">
+
+<h3>
+Data Transformation
+</h3>
+
+<p>
+
+Missing value handling,
+encoding and feature scaling.
+
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="timeline-item">
+
+
+<div class="timeline-number">
+3
+</div>
+
+
+<div class="timeline-content">
+
+<h3>
+Model Training
+</h3>
+
+<p>
+
+Multiple regression algorithms
+were evaluated and CatBoost achieved
+the best performance.
+
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="timeline-item">
+
+
+<div class="timeline-number">
+4
+</div>
+
+
+<div class="timeline-content">
+
+<h3>
+Prediction
+</h3>
+
+<p>
+
+User inputs are processed and
+the trained model predicts price.
+
+</p>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<section class="cta-section">
+
+
+<div class="cta-card">
+
+
+<h2>
+Ready to Predict Airbnb Price?
+</h2>
+
+
+<p>
+
+Enter property details and get an
+AI-powered estimated rental price.
+
+</p>
+
+
+<a href="/predict"
+class="primary-btn">
+
+Start Prediction
+
+</a>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<footer class="footer">
+
+
+<div class="footer-content">
+
+
+<div>
+
+<h3>
+Airbnb AI
+</h3>
+
+
+<p>
+Machine Learning Price Prediction System
+</p>
+
+
+</div>
+
+
+
+<div class="footer-links">
+
+<a href="/">
+Home
+</a>
+
+
+<a href="/predict">
+Predict
+</a>
+
+
+</div>
+
+
+</div>
+
+
+</footer>
+
+
+
+</body>
+
+</html>

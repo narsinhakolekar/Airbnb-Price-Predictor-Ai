@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EDA | Airbnb Price Prediction</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+<div class="nav-container">
+
+
+<a href="{{url_for('index')}}" class="logo">
+
+<span class="logo-icon">
+🏠
+</span>
+
+Airbnb Price Predictor
+
+</a>
+
+
+<nav class="nav-links">
+
+<a href="{{url_for('index')}}">
+Home
+</a>
+
+<a href="{{url_for('eda')}}">
+EDA
+</a>
+
+
+<a href="{{url_for('details')}}">
+Project Details
+</a>
+
+
+<a href="{{url_for('predict')}}" class="nav-btn">
+Predict Price
+</a>
+
+
+</nav>
+
+
+</div>
+
+</header>
+
+
+
+
+<!-- PAGE HEADER -->
+
+
+<section class="inner-page">
+
+
+<div class="inner-page-header">
+
+
+<h1>
+Exploratory Data Analysis
+</h1>
+
+
+<p>
+Understanding Airbnb pricing patterns through statistical analysis,
+visualization, and feature exploration.
+</p>
+
+
+</div>
+
+
+
+
+
+<!-- DATASET CARDS -->
+
+
+<div class="hero-stats">
+
+
+<div class="stat-card">
+
+<h3>
+120K+
+</h3>
+
+<p>
+Total Listings
+</p>
+
+</div>
+
+
+
+<div class="stat-card">
+
+<h3>
+19
+</h3>
+
+<p>
+Prediction Features
+</p>
+
+</div>
+
+
+
+<div class="stat-card">
+
+<h3>
+6
+</h3>
+
+<p>
+Cities Covered
+</p>
+
+</div>
+
+
+
+<div class="stat-card">
+
+<h3>
+CatBoost
+</h3>
+
+<p>
+Best Model
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- TARGET ANALYSIS -->
+
+
+<section class="section">
+
+
+<div class="section-heading">
+
+<span class="section-tag">
+Target Analysis
+</span>
+
+
+<h2>
+Price Distribution Analysis
+</h2>
+
+
+<p>
+Understanding Airbnb price behavior and identifying outliers.
+</p>
+
+</div>
+
+
+
+
+<div class="chart-grid">
+
+
+<div class="chart-card">
+
+<h3>
+Price Distribution
+</h3>
+
+<img src="{{url_for('static', filename='images/price_distribution.png')}}">
+
+</div>
+
+
+
+
+<div class="chart-card">
+
+<h3>
+Price Outlier Detection
+</h3>
+
+<img src="{{url_for('static', filename='images/price_boxplot.png')}}">
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- LOCATION ANALYSIS -->
+
+
+<section class="section alt-section">
+
+
+<div class="section-heading">
+
+<span class="section-tag">
+Location Analysis
+</span>
+
+
+<h2>
+City Based Price Behaviour
+</h2>
+
+
+<p>
+Location is one of the strongest factors affecting Airbnb prices.
+</p>
+
+
+</div>
+
+
+
+
+<div class="chart-grid">
+
+
+<div class="chart-card">
+
+<h3>
+Listings By City
+</h3>
+
+<img src="{{url_for('static', filename='images/city_distribution.png')}}">
+
+</div>
+
+
+
+
+<div class="chart-card">
+
+<h3>
+Average Price By City
+</h3>
+
+<img src="{{url_for('static', filename='images/city_price.png')}}">
+
+</div>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+<!-- PROPERTY ANALYSIS -->
+
+
+<section class="section">
+
+
+<div class="section-heading">
+
+<span class="section-tag">
+Property Analysis
+</span>
+
+
+<h2>
+Listing Characteristics
+</h2>
+
+
+</div>
+
+
+
+
+<div class="chart-grid">
+
+
+<div class="chart-card">
+
+<h3>
+Room Type Distribution
+</h3>
+
+
+<img src="{{url_for('static', filename='images/room_type.png')}}">
+
+</div>
+
+
+
+
+<div class="chart-card">
+
+<h3>
+Room Type vs Price
+</h3>
+
+
+<img src="{{url_for('static', filename='images/room_price.png')}}">
+
+</div>
+
+
+
+<div class="chart-card">
+
+<h3>
+Popular Property Types
+</h3>
+
+
+<img src="{{url_for('static', filename='images/property_type.png')}}">
+
+</div>
+
+
+
+<div class="chart-card">
+
+<h3>
+Bedrooms Impact on Price
+</h3>
+
+
+<img src="{{url_for('static', filename='images/bedroom_price.png')}}">
+
+</div>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+<!-- FEATURE ANALYSIS -->
+
+
+<section class="section alt-section">
+
+
+<div class="section-heading">
+
+
+<span class="section-tag">
+Feature Engineering Insights
+</span>
+
+
+<h2>
+Important Factors Affecting Price
+</h2>
+
+
+</div>
+
+
+
+
+<div class="chart-grid">
+
+
+<div class="chart-card">
+
+<h3>
+Amenities Impact
+</h3>
+
+
+<img src="{{url_for('static', filename='images/amenities_price.png')}}">
+
+</div>
+
+
+
+<div class="chart-card">
+
+<h3>
+Verified Host Analysis
+</h3>
+
+
+<img src="{{url_for('static', filename='images/verified_host.png')}}">
+
+</div>
+
+
+
+<div class="chart-card">
+
+<h3>
+Rating vs Price
+</h3>
+
+
+<img src="{{url_for('static', filename='images/rating_price.png')}}">
+
+</div>
+
+
+
+<div class="chart-card">
+
+<h3>
+Feature Correlation
+</h3>
+
+
+<img src="{{url_for('static', filename='images/correlation.png')}}">
+
+</div>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+<!-- MODEL SECTION -->
+
+
+<section class="section">
+
+
+<div class="section-heading">
+
+<span class="section-tag">
+Machine Learning
+</span>
+
+
+<h2>
+Model Performance Comparison
+</h2>
+
+
+<p>
+Multiple regression algorithms were trained and compared.
+</p>
+
+
+</div>
+
+
+
+
+<div class="feature-grid">
+
+
+
+<div class="feature-card">
+
+<div class="feature-icon">
+🌲
+</div>
+
+<h3>
+Random Forest
+</h3>
+
+<p>
+R² Score: 0.699
+</p>
+
+</div>
+
+
+
+
+<div class="feature-card">
+
+<div class="feature-icon">
+⚡
+</div>
+
+
+<h3>
+Gradient Boosting
+</h3>
+
+
+<p>
+R² Score: 0.665
+</p>
+
+
+</div>
+
+
+
+
+<div class="feature-card">
+
+
+<div class="feature-icon">
+🤖
+</div>
+
+
+<h3>
+CatBoost Regressor
+</h3>
+
+
+<p>
+R² Score: 0.713 (Best)
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+</section>
+
+
+
+</body>
+
+</html>

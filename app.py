@@ -1,53 +1,118 @@
-from flask import Flask, request, render_template
-from src.Airbnb.pipelines.Prediction_Pipeline import CustomData, PredictPipeline
+# from flask import Flask, render_template
+from flask import Flask, render_template, request
+
+from src.Airbnb.pipelines.Prediction_Pipeline import (
+    CustomData,
+    PredictPipeline
+)
+
 
 app = Flask(__name__)
 
-# Define the home route
-@app.route("/", methods=["GET", "POST"])
-def home():
+
+@app.route("/")
+def index():
+    return render_template("home.html")
+
+
+# @app.route("/predict", methods=["GET"])
+# def predict():
+
+#     return render_template("predict.html")
+
+@app.route("/predict", methods=["GET", "POST"])
+def predict():
+
     if request.method == "POST":
+
         try:
-            # Validate and convert form data to CustomData object
+
             data = CustomData(
-                property_type=request.form.get("propertytype"),
-                room_type=request.form.get("roomtype"),
-                amenities=(request.form.get("amenties")),
-                accommodates=(request.form.get("accommodates")),
-                bathrooms=(request.form.get("bathrooms")),
-                bed_type=request.form.get("bedtype"),
-                cancellation_policy=request.form.get("canceltype"),
-                cleaning_fee=(request.form.get("clean")),
-                city=request.form.get("city"),
-                host_has_profile_pic=request.form.get("dp"),
-                host_identity_verified=request.form.get("verify"),
-                host_response_rate=request.form.get("hostresponse"),
-                instant_bookable=request.form.get("instbook"),
-                latitude=(request.form.get("lat")),
-                longitude=(request.form.get("long")),
-                number_of_reviews=(request.form.get("review")),
-                review_scores_rating=(request.form.get("overallreview")),
-                bedrooms=(request.form.get("bedrooms")),
-                beds=(request.form.get("beds"))
+
+    property_type=request.form.get("property_type"),
+
+    room_type=request.form.get("room_type"),
+
+    amenities=request.form.get("amenities"),
+
+    accommodates=request.form.get("accommodates"),
+
+    bathrooms=request.form.get("bathrooms"),
+
+    bed_type=request.form.get("bed_type"),
+
+    cancellation_policy=request.form.get("cancellation_policy"),
+
+    cleaning_fee=request.form.get("cleaning_fee"),
+
+    city=request.form.get("city"),
+
+    host_has_profile_pic=request.form.get("host_has_profile_pic"),
+
+    host_identity_verified=request.form.get("host_identity_verified"),
+
+    host_response_rate=request.form.get("host_response_rate"),
+
+    instant_bookable=request.form.get("instant_bookable"),
+
+    latitude=request.form.get("latitude"),
+
+    longitude=request.form.get("longitude"),
+
+    number_of_reviews=request.form.get("number_of_reviews"),
+
+    review_scores_rating=request.form.get("review_scores_rating"),
+
+    bedrooms=request.form.get("bedrooms"),
+
+    beds=request.form.get("beds")
+)
+
+            input_df = data.get_data_as_dataframe()
+
+            print("\n========== INPUT DATA ==========")
+            print(input_df)
+            print("===============================\n")
+
+
+            pipeline = PredictPipeline()
+
+            prediction = pipeline.predict(input_df)
+
+
+            result = round(float(prediction[0]), 2)
+
+
+            return render_template(
+                "predict.html",
+                result=result
             )
 
-            final_data = data.get_data_as_dataframe()
-
-            # Make prediction
-            predict_pipeline = PredictPipeline()
-            pred = predict_pipeline.predict(final_data)
-            result = round(pred[0], 2)
-            return render_template("index.html", final_result=result)
 
         except Exception as e:
-            # Handle exceptions gracefully
-            error_message = f"Error during prediction: {str(e)}"
-            return render_template("error.html", error_message=error_message)
 
-    else:
-        # Render the initial page
-        return render_template("index.html")
+            print("ERROR:", e)
 
-# Execution begins
-if __name__ == '__main__':
-    app.run(host="0.0.0.0", port=8080, debug=True)
+            return render_template(
+                "error.html",
+                error_message=str(e)
+            )
+
+
+    return render_template("predict.html")
+
+
+
+
+
+@app.route("/details")
+def details():
+    return render_template("details.html")
+
+
+@app.route("/eda")
+def eda():
+    return render_template("eda.html")
+
+if __name__ == "__main__":
+    app.run(debug=True, port=8080)

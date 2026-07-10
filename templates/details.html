@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Project Details | Airbnb Price Predictor</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+<div class="nav-container">
+
+
+<a href="{{url_for('index')}}" class="logo">
+
+<span class="logo-icon">
+🏠
+</span>
+
+Airbnb Price Predictor
+
+</a>
+
+
+
+<nav class="nav-links">
+
+<a href="{{url_for('index')}}">
+Home
+</a>
+
+
+<a href="{{url_for('eda')}}">
+EDA
+</a>
+
+
+<a href="{{url_for('details')}}">
+Project Details
+</a>
+
+
+<a href="{{url_for('predict')}}" class="nav-btn">
+Predict Price
+</a>
+
+
+</nav>
+
+
+</div>
+
+</header>
+
+
+
+
+
+<section class="inner-page">
+
+
+<div class="inner-page-header">
+
+
+<span class="section-tag">
+Machine Learning Project
+</span>
+
+
+<h1>
+Airbnb Price Prediction System
+</h1>
+
+
+<p>
+
+An end-to-end regression machine learning project that predicts Airbnb listing prices
+using property details, host information, location features and review statistics.
+
+</p>
+
+
+</div>
+
+
+
+
+
+<!-- OVERVIEW -->
+
+
+<div class="info-grid">
+
+
+<div class="info-card">
+
+
+<h2>
+📌 Project Overview
+</h2>
+
+
+<p>
+
+The objective of this project is to build an intelligent pricing system
+that estimates the expected Airbnb listing price before publishing a property.
+
+The complete workflow includes data analysis, preprocessing,
+feature engineering, model training, evaluation and Flask deployment.
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="info-card">
+
+
+<h2>
+🎯 Problem Statement
+</h2>
+
+
+<p>
+
+Given Airbnb listing information such as room type, location,
+amenities, host details and reviews, predict the optimal listing price.
+
+This is formulated as a supervised regression problem.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- DATASET -->
+
+
+<section class="section">
+
+
+<div class="section-heading">
+
+<span class="section-tag">
+Dataset
+</span>
+
+
+<h2>
+Dataset Information
+</h2>
+
+
+</div>
+
+
+
+
+<div class="info-grid">
+
+
+<div class="info-card">
+
+
+<h2>
+📊 Dataset Statistics
+</h2>
+
+
+<ul>
+
+<li>
+Source: Airbnb Open Dataset
+</li>
+
+<li>
+Problem Type: Regression
+</li>
+
+<li>
+Target Variable: log_price
+</li>
+
+<li>
+Training Data: 80%
+</li>
+
+<li>
+Testing Data: 20%
+</li>
+
+<li>
+Total Features: 19
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+<div class="info-card">
+
+
+<h2>
+📝 Input Features
+</h2>
+
+
+<ul>
+
+<li>Property Type</li>
+
+<li>Room Type</li>
+
+<li>Bedrooms</li>
+
+<li>Beds</li>
+
+<li>Bathrooms</li>
+
+<li>Amenities Count</li>
+
+<li>City</li>
+
+<li>Latitude / Longitude</li>
+
+<li>Host Verification</li>
+
+<li>Review Rating</li>
+
+<li>Instant Booking</li>
+
+</ul>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- PIPELINE -->
+
+
+<section class="section alt-section">
+
+
+<div class="section-heading">
+
+<span class="section-tag">
+ML Pipeline
+</span>
+
+
+<h2>
+End-to-End Workflow
+</h2>
+
+
+</div>
+
+
+
+<div class="timeline">
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-number">
+01
+</div>
+
+
+<div class="timeline-content">
+
+
+<h3>
+Data Ingestion
+</h3>
+
+
+<p>
+
+Raw Airbnb CSV data is loaded and divided into training and testing datasets.
+
+</p>
+
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-number">
+02
+</div>
+
+
+<div class="timeline-content">
+
+
+<h3>
+Data Preprocessing
+</h3>
+
+
+<p>
+
+Missing values are handled, numerical features are transformed,
+and categorical features are encoded using preprocessing pipelines.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-number">
+03
+</div>
+
+
+<div class="timeline-content">
+
+
+<h3>
+Model Training
+</h3>
+
+
+<p>
+
+Multiple regression algorithms were trained and evaluated.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-number">
+04
+</div>
+
+
+<div class="timeline-content">
+
+
+<h3>
+Model Deployment
+</h3>
+
+
+<p>
+
+The trained model and preprocessor are saved as pickle files
+and integrated with Flask for real-time predictions.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- MODEL PERFORMANCE -->
+
+<section class="section">
+
+
+<div class="section-heading">
+
+<span class="section-tag">
+Model Evaluation
+</span>
+
+
+<h2>
+Regression Model Comparison
+</h2>
+
+
+</div>
+
+
+
+<div class="chart-grid">
+
+
+<div class="chart-card">
+
+
+<h3>
+Model Performance (R² Score)
+</h3>
+
+
+<ul>
+
+
+<li>
+Linear Regression : 0.536
+</li>
+
+
+<li>
+Random Forest : 0.699
+</li>
+
+
+<li>
+Gradient Boosting : 0.665
+</li>
+
+
+<li>
+<strong>
+CatBoost Regressor : 0.713
+</strong>
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+<div class="chart-card">
+
+
+<h3>
+Final Selected Model
+</h3>
+
+
+<p>
+
+
+🏆 CatBoost Regressor
+
+
+</p>
+
+
+<br>
+
+
+<p>
+
+
+R² Score:
+
+<strong>
+0.7131
+</strong>
+
+
+</p>
+
+
+<br>
+
+
+<p>
+
+
+The model was selected because it achieved the highest validation performance
+among all tested algorithms.
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+<!-- DEPLOYMENT -->
+
+
+<section class="section alt-section">
+
+
+<div class="section-heading">
+
+<span class="section-tag">
+Deployment
+</span>
+
+
+<h2>
+Production Architecture
+</h2>
+
+
+</div>
+
+
+
+
+<div class="feature-grid">
+
+
+<div class="feature-card">
+
+
+<div class="feature-icon">
+🐍
+</div>
+
+
+<h3>
+Backend
+</h3>
+
+
+<p>
+Python Flask API handles user requests and connects the ML pipeline.
+</p>
+
+
+</div>
+
+
+
+
+<div class="feature-card">
+
+
+<div class="feature-icon">
+🤖
+</div>
+
+
+<h3>
+Machine Learning
+</h3>
+
+
+<p>
+CatBoost model with saved preprocessing pipeline performs predictions.
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="feature-card">
+
+
+<div class="feature-icon">
+🌐
+</div>
+
+
+<h3>
+Frontend
+</h3>
+
+
+<p>
+Modern responsive interface built using HTML, CSS and Flask templates.
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+</section>
+
+
+
+
+
+</body>
+
+</html>
