@@ -1,3 +1,15 @@
+# numpy
+# pandas
+# scikit-learn
+# flask
+# pillow
+# catboost
+# dvc
+# catboost
+# xgboost
+# seaborn
+# -e .
+
 numpy
 pandas
 scikit-learn
@@ -5,7 +17,6 @@ flask
 pillow
 catboost
 dvc
-catboost
 xgboost
 seaborn
--e .
+gunicorn
